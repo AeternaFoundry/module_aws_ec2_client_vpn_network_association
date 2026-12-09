@@ -4,5 +4,13 @@ resource "aws_ec2_client_vpn_network_association" "ec2_client_vpn_network_associ
   client_vpn_endpoint_id = each.value.client_vpn_endpoint_id
   subnet_id              = each.value.subnet_id
   region                 = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
